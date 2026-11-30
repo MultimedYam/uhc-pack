@@ -146,15 +146,16 @@ function download_version() {
             echo "$version_jar_sha1  $TARGET_DIR/$version/$version.jar" | shasum -a 1 -c
             ;;
         paper)
-            local paper_build="$(curl "https://fill.papermc.io/v3/projects/paper/versions/$version/builds" | jq -r 'map(select(.channel == "STABLE")) | .[0] | .id' --raw-output)"
-            if [ -z "$paper_build" ]; then
+            # The PaperMC API requires a User-Agent which identifies the client
+            local builds_json="$(curl --fail --silent --show-error --header "User-Agent: uhc-pack-ci" "https://fill.papermc.io/v3/projects/paper/versions/$version/builds")"
+            local paper_download_json="$(echo "$builds_json" | jq 'if type == "array" then map(select(.channel == "STABLE")) | .[0].downloads."server:default" // empty else empty end')"
+            if [ -z "$paper_download_json" ]; then
                 echo "WARN: No paper build found for version $version"
                 exit 0
             fi
-            local paper_download_json="$(curl "https://papermc.io/api/v2/projects/paper/versions/$version/builds/$paper_build")"
-            local paper_download_name="$(echo "$paper_download_json" | jq .downloads.application.name --raw-output)"
-            local paper_download_sha="$(echo "$paper_download_json" | jq .downloads.application.sha256 --raw-output)"
-            curl -L "https://papermc.io/api/v2/projects/paper/versions/$version/builds/$paper_build/downloads/$paper_download_name" > "$TARGET_DIR/$version/$version-paper.jar"
+            local paper_download_url="$(echo "$paper_download_json" | jq .url --raw-output)"
+            local paper_download_sha="$(echo "$paper_download_json" | jq .checksums.sha256 --raw-output)"
+            curl --fail --location --header "User-Agent: uhc-pack-ci" "$paper_download_url" > "$TARGET_DIR/$version/$version-paper.jar"
             echo "Running checksum on $version-paper.jar"
             echo "$paper_download_sha  $TARGET_DIR/$version/$version-paper.jar" | shasum -a 256 -c
             ;;

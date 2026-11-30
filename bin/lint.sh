@@ -113,12 +113,12 @@ function mcfunction_id_to_file() {
     local mcfunction_id="$1"
 
     local file_ext="mcfunction"
-    local file_dir="functions"
+    local file_dir="function"
 
     case "$mcfunction_id" in
         "#"*):
             file_ext="json"
-            file_dir="tags/functions"
+            file_dir="tags/function"
             ;;
     esac
     mcfunction_id="${mcfunction_id#"#"}"
@@ -144,7 +144,7 @@ function file_to_mcfunction_id() {
             ;;
     esac
     file_path="${file_path%".$file_ext"}"
-    local name="${file_path#"functions/"}"
+    local name="${file_path#"function/"}"
     echo "$prefix$namespace:$name"
 }
 
@@ -152,7 +152,7 @@ function lint_tags_all() {
     local file_count=0
     local error_count=0
     echo "[TAG] Linting..."
-    for tag_file in `find data -name '*.json' | grep '/tags/functions/'`; do
+    for tag_file in `find data -name '*.json' | grep '/tags/function/'`; do
         echo "[TAG] $tag_file"
         local tag_id="$(file_to_mcfunction_id "$tag_file")"
         for mcfunction_id in `jq --raw-output '.values[]' "$tag_file"`; do

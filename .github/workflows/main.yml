@@ -22,20 +22,14 @@ jobs:
     steps:
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v3
-    # Sets up JDK 21 as using standard setup, the minimum Java version since Minecraft 1.21
-    - name: Set up JDK 21
+    # Sets up JDK 25 as using standard setup, the minimum Java version since Minecraft 26.1
+    - name: Set up JDK 25
       uses: actions/setup-java@v3
       with:
         distribution: microsoft
-        java-version: 21
+        java-version: 25
     # Run against supported Minecraft versions
     - name: Build and test (Minecraft version = latest release, variant = vanilla)
       run: bin/ci.sh --clean
     - name: Build and test (Minecraft version = latest release, variant = paper)
       run: bin/ci.sh --clean --variant paper
-    - name: Build and test (Minecraft version = 1.20.6, variant = vanilla)
-      run: bin/ci.sh --clean --version 1.20.6
-    - name: Build and test (Minecraft version = 1.19.4, variant = vanilla)
-      run: bin/ci.sh --clean --version 1.19.4
-    - name: Build and test (Minecraft version = 1.18.2, variant = vanilla)
-      run: bin/ci.sh --clean --version 1.18.2

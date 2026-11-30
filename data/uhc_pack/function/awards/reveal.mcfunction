@@ -3,7 +3,7 @@
 #
 
 # Temporarily re-enable advancements if they have been switched off
-execute if score UHCShowAdvs uhcEnabled matches 0 run gamerule announceAdvancements true
+execute if score UHCShowAdvs uhcEnabled matches 0 run gamerule show_advancement_messages true
 
 advancement grant @a[team=!spectate] only uhc_pack:awards/winner revealed
 
@@ -15,4 +15,4 @@ advancement grant @a[team=!spectate] only uhc_pack:awards/tank revealed
 advancement grant @a[team=!spectate] only uhc_pack:awards/mvp revealed
 
 # Re-disable advancements
-execute if score UHCShowAdvs uhcEnabled matches 0 run gamerule announceAdvancements false
+execute if score UHCShowAdvs uhcEnabled matches 0 run gamerule show_advancement_messages false

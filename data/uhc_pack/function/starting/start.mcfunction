@@ -54,24 +54,24 @@ kill @e[tag=lobby]
 
 # Set all the rules back to the correct settings for UHC play
 difficulty hard
-# spectatorsGenerateChunks=false is current broken in Minecraft, making chunks not render
-gamerule spectatorsGenerateChunks true
+# spectators_generate_chunks=false is currently broken in Minecraft, making chunks not render
+gamerule spectators_generate_chunks true
 # Paper fix: gamerules are per-dimension, so turn off natural regen in each dimension
-execute in minecraft:overworld run gamerule naturalRegeneration false
-execute in minecraft:the_nether run gamerule naturalRegeneration false
-execute in minecraft:the_end run gamerule naturalRegeneration false
-gamerule randomTickSpeed 3
-gamerule doFireTick true
-gamerule doDaylightCycle true
+execute in minecraft:overworld run gamerule natural_health_regeneration false
+execute in minecraft:the_nether run gamerule natural_health_regeneration false
+execute in minecraft:the_end run gamerule natural_health_regeneration false
+gamerule random_tick_speed 3
+gamerule fire_spread_radius_around_player 128
+gamerule advance_time true
 time set 0
 weather thunder 1
 
 # Set all customizable options
-execute if score UHCPhantom uhcEnabled matches 1 run gamerule doInsomnia true
-execute if score UHCPhantom uhcEnabled matches 0 run gamerule doInsomnia false
+execute if score UHCPhantom uhcEnabled matches 1 run gamerule spawn_phantoms true
+execute if score UHCPhantom uhcEnabled matches 0 run gamerule spawn_phantoms false
 
-execute if score UHCShowAdvs uhcEnabled matches 1 run gamerule announceAdvancements true
-execute if score UHCShowAdvs uhcEnabled matches 0 run gamerule announceAdvancements false
+execute if score UHCShowAdvs uhcEnabled matches 1 run gamerule show_advancement_messages true
+execute if score UHCShowAdvs uhcEnabled matches 0 run gamerule show_advancement_messages false
 
 # Set Friendly Fire
 execute if score UHCFriendlyFire uhcEnabled matches 1 run function uhc_pack:starting/friendlyfire_enable

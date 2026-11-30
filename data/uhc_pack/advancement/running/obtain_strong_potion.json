@@ -5,7 +5,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_harming"
@@ -20,7 +24,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_healing"
@@ -35,7 +43,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_leaping"
@@ -50,7 +62,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_poison"
@@ -65,7 +81,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_regeneration"
@@ -80,7 +100,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_slowness"
@@ -95,7 +119,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_strength"
@@ -110,7 +138,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_swiftness"
@@ -125,7 +157,11 @@
       "conditions": {
         "items": [
           {
-            "items" :["minecraft:splash_potion","minecraft:potion","minecraft:lingering_potion"],
+            "items": [
+              "minecraft:splash_potion",
+              "minecraft:potion",
+              "minecraft:lingering_potion"
+            ],
             "components": {
               "minecraft:potion_contents": {
                 "potion": "minecraft:strong_turtle_master"

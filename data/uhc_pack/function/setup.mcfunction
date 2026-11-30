@@ -32,11 +32,11 @@ tellraw @a [{"text":""},{"text":"UHC","color":"light_purple"},{"text":" \u2503 "
 tp @a ~ 253 ~
 
 difficulty peaceful
-gamerule naturalRegeneration true
-gamerule randomTickSpeed 0
-gamerule doFireTick false
-gamerule doDaylightCycle false
-time set noon
+gamerule natural_health_regeneration true
+gamerule random_tick_speed 0
+gamerule fire_spread_radius_around_player 0
+gamerule advance_time false
+time set 6000
 weather clear 999999
 
 scoreboard players set UHC uhcState 1
